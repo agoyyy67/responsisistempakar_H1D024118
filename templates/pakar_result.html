@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpertAttend.sys - Result</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a0f;
+      --card: #0a1219;
+      --line: #16313e;
+      --text: #d9f5ef;
+      --muted: #8ab9b0;
+      --accent: #31d0c6;
+    }
+    body {
+      background: radial-gradient(circle at 0% 0%, rgba(49, 208, 198, 0.14), transparent 36%),
+                  radial-gradient(circle at 100% 100%, rgba(122, 244, 160, 0.1), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      min-height: 100vh;
+    }
+    .font-tech { font-family: "Chakra Petch", sans-serif; }
+    .panel {
+      background: linear-gradient(165deg, rgba(10, 18, 25, 0.96), rgba(10, 18, 25, 0.78));
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.34);
+    }
+    .chain-step {
+      border-left: 2px solid rgba(49, 208, 198, 0.22);
+      padding-left: 14px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body class="px-4 py-7 sm:px-6">
+  <main class="mx-auto max-w-5xl space-y-5">
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <a href="{{ url_for('pakar_landing') }}" class="font-tech text-xs uppercase tracking-[0.3em] text-[#82d1c5] transition hover:text-[#cffff5]">ExpertAttend.sys</a>
+      <div class="rounded-full border border-[#1f4554] bg-[#09171f] px-3 py-1 text-xs text-[#9fded3]">20 fakta telah diproses</div>
+    </header>
+
+    <section class="panel rounded-3xl p-6 sm:p-8">
+      <p class="font-tech text-xs uppercase tracking-[0.27em] text-[#6ec9bc]">Rekomendasi Final</p>
+      <h1 class="mt-3 text-2xl font-bold sm:text-3xl" style="color: {{ result.palette.text }};">{{ result.recommendation }}</h1>
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[#9ec8bf]">{{ result.explanation }}</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {% for point in result.reason_points %}
+        <span class="rounded-md px-3 py-1 text-xs" style="background: {{ result.palette.badge }}; color: #e9fffb;">{{ point }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="grid gap-5 lg:grid-cols-2">
+      <div class="panel rounded-2xl p-5">
+        <h2 class="font-tech text-sm uppercase tracking-[0.2em] text-[#78d0c2]">Working Memory (TRUE)</h2>
+        {% if true_input_facts %}
+        <ul class="mt-4 space-y-2 text-sm text-[#b8e7de]">
+          {% for fact in true_input_facts %}
+          <li class="rounded-lg border border-[#1d3f4f] bg-[#0a1720] px-3 py-2">
+            <p class="font-semibold">{{ fact.label }}</p>
+            <p class="text-xs text-[#85b5ac]">{{ fact.category }} - {{ fact.fact }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mt-3 text-sm text-[#84aba4]">Tidak ada fakta input bernilai TRUE.</p>
+        {% endif %}
+      </div>
+
+      <div class="panel rounded-2xl p-5">
+        <h2 class="font-tech text-sm uppercase tracking-[0.2em] text-[#78d0c2]">Rantai Inferensi</h2>
+        {% if result.chain %}
+        <div class="mt-4 space-y-3">
+          {% for step in result.chain %}
+          <div class="chain-step">
+            <p class="font-tech text-xs uppercase tracking-wide" style="color: {{ result.palette.text }};">{{ step.rule }} - Siklus {{ step.cycle }}</p>
+            <p class="mt-1 text-sm text-[#d0efe8]">{{ step.description }}</p>
+            <p class="mt-1 text-xs text-[#89bdb3]">Asserted fact: {{ step.asserted }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="mt-3 text-sm text-[#84aba4]">Tidak ada rule yang terpicu.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="panel rounded-2xl p-5">
+      <h2 class="font-tech text-sm uppercase tracking-[0.2em] text-[#78d0c2]">Aksi Lanjutan</h2>
+      <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+        <a href="{{ url_for('pakar_landing') }}" class="rounded-xl bg-gradient-to-r from-[#31d0c6] to-[#7af4a0] px-5 py-3 text-center font-tech text-sm font-bold uppercase tracking-wider text-[#062018] transition hover:brightness-110">Kembali ke Landing</a>
+        <form action="{{ url_for('pakar_landing') }}" method="post">
+          <input type="hidden" name="action" value="start" />
+          <button type="submit" class="w-full rounded-xl border border-[#265367] bg-[#0a1720] px-5 py-3 font-tech text-sm font-bold uppercase tracking-wider text-[#9ce7dc] transition hover:border-[#35cfc3] sm:w-auto">Mulai Sesi Baru</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

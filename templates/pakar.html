@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpertAttend.sys - Landing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a0f;
+      --card: #0a1219;
+      --line: #16313e;
+      --text: #d9f5ef;
+      --muted: #8ab9b0;
+      --accent: #31d0c6;
+      --accent-2: #7af4a0;
+    }
+    body {
+      background: radial-gradient(circle at 10% 0%, rgba(49, 208, 198, 0.18), transparent 40%),
+                  radial-gradient(circle at 100% 100%, rgba(122, 244, 160, 0.12), transparent 32%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      min-height: 100vh;
+    }
+    .font-tech { font-family: "Chakra Petch", sans-serif; }
+    .glass {
+      background: linear-gradient(160deg, rgba(10, 18, 25, 0.95), rgba(10, 18, 25, 0.78));
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    .progress-track {
+      background: rgba(22, 49, 62, 0.6);
+      border: 1px solid rgba(49, 208, 198, 0.15);
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.5s ease;
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:px-6">
+  <main class="mx-auto max-w-3xl">
+    <section class="glass rounded-3xl p-6 sm:p-10 transition-all duration-300">
+      <p class="font-tech text-xs uppercase tracking-[0.35em] text-[#6abbb0]">Continuous Wizard Expert System</p>
+      <h1 class="mt-3 font-tech text-3xl font-bold tracking-wide sm:text-4xl">ExpertAttend.sys</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#97c5bc] sm:text-base">
+        Sistem pakar pengambil keputusan kehadiran agenda organisasi. Anda akan menjawab 20 pertanyaan
+        secara berurutan, lalu sistem menjalankan forward chaining untuk menghasilkan rekomendasi akhir.
+      </p>
+
+      <div class="mt-8 rounded-2xl border border-[#173340] bg-[#071017] p-5">
+        <div class="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-[#75c9bc]">
+          <span>Progress terakhir</span>
+          <span>{{ answered_count }}/{{ total_questions }} terjawab</span>
+        </div>
+        <div class="progress-track h-3 overflow-hidden rounded-full">
+          <div class="progress-fill h-full rounded-full" style="width: {{ progress_percent }}%;"></div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <form method="post" action="{{ url_for('pakar_landing') }}" class="flex-1">
+          <input type="hidden" name="action" value="start" />
+          <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-[#31d0c6] to-[#7af4a0] px-5 py-3 font-tech text-sm font-bold uppercase tracking-wider text-[#062018] transition duration-300 hover:brightness-110">
+            Mulai Ulang Wizard
+          </button>
+        </form>
+
+        <form method="post" action="{{ url_for('pakar_landing') }}" class="flex-1">
+          <input type="hidden" name="action" value="continue" />
+          <button type="submit" class="w-full rounded-xl border border-[#245165] bg-[#0a1721] px-5 py-3 font-tech text-sm font-bold uppercase tracking-wider text-[#9ff0e6] transition duration-300 hover:border-[#31d0c6] hover:text-white {% if answered_count == 0 %}opacity-50{% endif %}" {% if answered_count == 0 %}disabled{% endif %}>
+            Lanjutkan Sesi
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-9 grid gap-3 text-xs text-[#87b9b1] sm:grid-cols-3">
+        <div class="rounded-xl border border-[#16313e] bg-[#08121a] p-4">
+          <p class="font-tech uppercase tracking-wider text-[#6fdacc]">Organizational Urgency</p>
+          <p class="mt-1">Voting, PIC, delegasi, stakeholder luar, sanksi, finalisasi.</p>
+        </div>
+        <div class="rounded-xl border border-[#16313e] bg-[#08121a] p-4">
+          <p class="font-tech uppercase tracking-wider text-[#6fdacc]">Academic Urgency</p>
+          <p class="mt-1">Bentrok kuliah/praktikum, deadline ketat, pekan ujian.</p>
+        </div>
+        <div class="rounded-xl border border-[#16313e] bg-[#08121a] p-4">
+          <p class="font-tech uppercase tracking-wider text-[#6fdacc]">Technical & Personal</p>
+          <p class="mt-1">Kondisi teknis, kesehatan, burnout, darurat, dokumentasi.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
